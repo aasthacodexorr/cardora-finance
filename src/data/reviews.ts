@@ -18,7 +18,7 @@ export const CARDORA_GOOGLE_REVIEWS_URL =
   "https://www.google.com/search?q=cardora#lrd=0x882b3f8957c9a033:0x9a07057d8dafccb0,1,,,,";
 
 export const CARDORA_FINANCE_IFRAME_URL =
-  "https://cardora.zopsoftware.com/api/templates/render/27";
+  "https://cardora.zopsoftware.com/api/templates/render/28";
 
 // Real customer reviews sourced directly from cardora.ca
 export const CUSTOMER_STORIES: CustomerStory[] = [
