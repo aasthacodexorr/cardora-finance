@@ -145,7 +145,7 @@ export default function HomePage() {
         {/* HOW IT WORKS SECTION */}
         <section
           id="how-it-works"
-          className="scroll-mt-[72px] bg-white py-14 sm:py-16"
+          className="scroll-mt-[72px] bg-white py-14 sm:py-10"
         >
           <div className="mx-auto max-w-[920px] px-5">
             <h2 className="text-center text-[28px] sm:text-[34px] font-extrabold tracking-[-0.02em] text-[#0f172a]">
