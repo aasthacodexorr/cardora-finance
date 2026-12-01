@@ -114,7 +114,7 @@ export default function HomePage() {
             {/* CTA Button */}
             <div className="mt-6 flex flex-col items-center">
               <Link
-                href="/finance"
+                href="/finance-lp"
                 className="inline-flex items-center justify-center gap-2.5 rounded-[8px] bg-[#08a95d] hover:bg-[#059652] px-8 py-3.5 text-[16px] sm:text-[17px] font-bold text-white shadow-[0_6px_20px_rgba(8,169,93,0.28)] transition-all hover:-translate-y-0.5 active:translate-y-0"
               >
                 <span>Get Pre-Approved</span>
@@ -198,7 +198,7 @@ export default function HomePage() {
               {VEHICLE_TYPES.map((vehicle) => (
                 <Link
                   key={vehicle.label}
-                  href={`/finance?vehicle_type=${encodeURIComponent(vehicle.param)}`}
+                  href={`/finance-lp?vehicle_type=${encodeURIComponent(vehicle.param)}`}
                   className="group flex items-center justify-between gap-3 rounded-[11px] bg-white px-5 py-4 shadow-[0_2px_10px_rgba(15,23,42,0.06)] border border-white hover:border-[#08a95d]/45 hover:shadow-[0_8px_22px_rgba(8,169,93,0.12)] hover:-translate-y-0.5 transition-all duration-200"
                 >
                   <div className="flex h-[54px] w-[112px] items-center justify-center shrink-0">
@@ -307,7 +307,7 @@ export default function HomePage() {
               Reviews
             </Link>
             <Link
-              href="/finance"
+              href="/finance-lp"
               className="text-[#08a95d] hover:text-[#059652] transition-colors"
             >
               Get Pre-Approved
