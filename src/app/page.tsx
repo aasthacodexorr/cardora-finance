@@ -75,7 +75,7 @@ export default function HomePage() {
       <main className="flex-1">
         {/* HERO SECTION */}
         <section className="relative overflow-hidden bg-gradient-to-b from-[#e4f4fc] via-[#cdeafa] to-[#bee2f5] pt-11 sm:pt-14 pb-2 sm:pb-4">
-          <div className="mx-auto max-w-[1040px] px-5 text-center relative z-10">
+          <div className="mx-auto max-w-[1360px] px-5 text-center relative z-10">
             {/* Eyebrow with green hand-drawn underline */}
             <p className="text-[13px] sm:text-[14px] font-extrabold uppercase tracking-[0.04em] text-[#059b56]">
               THE GENIUS WAY TO{" "}
@@ -187,14 +187,14 @@ export default function HomePage() {
         {/* VEHICLE TYPE SELECTOR SECTION */}
         <section
           id="vehicle-types"
-          className="scroll-mt-[72px] bg-[#eaf6fc] py-14 sm:py-16"
+          className="scroll-mt-[72px] bg-[#eaf6fc] py-14 sm:py-6"
         >
           <div className="mx-auto max-w-[940px] px-5">
             <h2 className="text-center text-[26px] sm:text-[33px] font-extrabold tracking-[-0.02em] text-[#0f172a]">
               What type of vehicle are you looking for?
             </h2>
 
-            <div className="mt-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            <div className="mt-9 mb-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
               {VEHICLE_TYPES.map((vehicle) => (
                 <Link
                   key={vehicle.label}
@@ -221,7 +221,7 @@ export default function HomePage() {
                     <span className="text-[15.5px] font-extrabold text-[#0f172a] group-hover:text-[#059b56] transition-colors">
                       {vehicle.label}
                     </span>
-                    <ChevronRight className="h-4 w-4 text-[#08a95d] stroke-[2.5] transition-transform duration-200 group-hover:translate-x-0.5" />
+                    <ChevronRight className="h-5 w-5 text-[#08a95d] stroke-[2.5] transition-transform duration-200 group-hover:translate-x-0.5" />
                   </div>
                 </Link>
               ))}
@@ -232,9 +232,9 @@ export default function HomePage() {
         {/* CUSTOMER STORIES & GOOGLE REVIEWS SECTION */}
         <section
           id="customer-stories"
-          className="scroll-mt-[72px] bg-white pt-14 sm:pt-16 pb-16"
+          className="scroll-mt-[72px] bg-white pt-14 sm:pt-5 pb-10"
         >
-          <div className="mx-auto max-w-[1040px] px-5">
+          <div className="mx-auto max-w-[1260px] px-5">
             <h2 className="text-center text-[28px] sm:text-[34px] font-extrabold tracking-[-0.02em] text-[#0f172a]">
               Real people. Real stories.
             </h2>
@@ -282,7 +282,7 @@ export default function HomePage() {
 
       {/* Clean Footer */}
       <footer className="border-t border-slate-100 bg-[#f8fafc] py-8">
-        <div className="mx-auto flex max-w-[1040px] flex-col sm:flex-row items-center justify-between gap-4 px-5 text-[13px] text-slate-500">
+        <div className="mx-auto flex max-w-[1250px] flex-col sm:flex-row items-center justify-between gap-4 px-5 text-[13px] text-slate-500">
           <p className="font-medium">
             © 2026 Cardora. All rights reserved. Brampton,
             Ontario.
