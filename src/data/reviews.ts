@@ -1,0 +1,95 @@
+export interface CustomerStory {
+  id: string;
+  image: string;
+  imageAlt: string;
+  quote: string;
+  author: string;
+}
+
+export interface GoogleReview {
+  id: string;
+  author: string;
+  initial: string;
+  rating: number;
+  text: string;
+}
+
+export const CARDORA_GOOGLE_REVIEWS_URL =
+  "https://www.google.com/search?q=cardora#lrd=0x882b3f8957c9a033:0x9a07057d8dafccb0,1,,,,";
+
+export const CARDORA_FINANCE_IFRAME_URL =
+  "https://cardora.zopsoftware.com/api/templates/render/27";
+
+// Real customer reviews sourced directly from cardora.ca
+export const CUSTOMER_STORIES: CustomerStory[] = [
+  {
+    id: "story-sedan",
+    image: "/images/story-1.jpg",
+    imageAlt: "Happy Cardora customer holding car keys beside his blue sedan",
+    quote:
+      "The staff was professional, honest, and very helpful throughout the entire process. They made buying a vehicle smooth and stress free!",
+    author: "Sebastian P.",
+  },
+  {
+    id: "story-suv",
+    image: "/images/story-2.jpg",
+    imageAlt: "Smiling Cardora customer with her white SUV topped with a green bow",
+    quote:
+      "I recently purchased my Toyota RAV4 from Cardora. Derik was informative, patient and so helpful. He made the experience much easier!",
+    author: "Nicola H.",
+  },
+  {
+    id: "story-truck",
+    image: "/images/story-3.jpg",
+    imageAlt: "Tradesman leaning proudly beside his pickup truck from Cardora",
+    quote:
+      "I was in the market for a truck and purchased my GMC Sierra 1500 from Cardora. They made sure everything went smoothly!",
+    author: "Avinash R.",
+  },
+];
+
+// Full verbatim Google Reviews displayed on cardora.ca
+export const CARDORA_GOOGLE_REVIEWS: GoogleReview[] = [
+  {
+    id: "avinash",
+    author: "Avinash Ramlal",
+    initial: "A",
+    rating: 5,
+    text: "I was in the market for a new truck. I recently purchased my GMC Sierra 1500 from Cardora. I had the pleasure of dealing with Derik. Derik was informative, patient and was so helpful when it came to the whole process. Even though I had a few setbacks, he made sure everything went smoothly and helped me throughout the process. I really appreciate his support and would highly recommend Cardora!",
+  },
+  {
+    id: "nicola",
+    author: "Nicola Harrison",
+    initial: "N",
+    rating: 5,
+    text: "I recently purchased my Toyota RAV4 from Cardora. I had the pleasure of dealing with Derik. This was such an amazing experience. Derik was informative, patient and was so helpful. I had a bit of a set back during the process but Derik was understanding, supportive, and helped me work through everything. He made the experience much easier, and I truly appreciate his help. I would definitely recommend Cardora!",
+  },
+  {
+    id: "chantie",
+    author: "Chantié M",
+    initial: "C",
+    rating: 5,
+    text: "Firstly, this is such an amazing place, 10/10 would come back to purchase a vehicle. The customer service is great. Sania is amazing! both representatives at the front were super easy to talk to, everyone has an amazing personality, such a warm and welcoming environment.",
+  },
+  {
+    id: "sebastian",
+    author: "Sebastian Palacios",
+    initial: "S",
+    rating: 5,
+    text: "Amazing experience at Cardora Dealership! The staff was professional, honest, and very helpful throughout the entire process. They made buying a vehicle smooth and stress free, answered all my questions, and went above and beyond to make sure everything went smoothly. I highly recommend Cardora to anyone looking to purchase a vehicle!",
+  },
+  {
+    id: "ciera",
+    author: "Ciera",
+    initial: "C",
+    rating: 5,
+    text: "If you’re ever looking for a car and need everything done with professionalism. Ask for Andy he is the best! The team is amazing you will not be disappointed!",
+  },
+  {
+    id: "kudus",
+    author: "kudus rasheed",
+    initial: "K",
+    rating: 5,
+    text: "Nice doing business with you, I have a very smooth deal with him ✅ thank you once again",
+  },
+];
