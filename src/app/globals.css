@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/*
+  The layout is built with fixed px sizes and was tuned on screens with
+  ~1150–1300 CSS px of width (e.g. Windows at 125–150% display scaling).
+  On wide desktop viewports (MacBooks report 1440–1728 CSS px) everything
+  looked small, so scale the page up like browser zoom does.
+*/
+@media (min-width: 1280px) {
+  .desktop-scale {
+    zoom: 1.1;
+  }
+}
+
+@media (min-width: 1400px) {
+  .desktop-scale {
+    zoom: 1.2;
+  }
+}
+
+@media (min-width: 1500px) {
+  .desktop-scale {
+    zoom: 1.3;
+  }
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
