@@ -13,7 +13,7 @@ type SubmissionStatus = "idle" | "submitting" | "success" | "error";
 export function FinanceIframeClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [iframeHeight, setIframeHeight] = useState<number>(1040);
+  const [iframeHeight, setIframeHeight] = useState<number>(720);
   const [iframeLoaded, setIframeLoaded] = useState<boolean>(false);
   const [submissionStatus, setSubmissionStatus] =
     useState<SubmissionStatus>("idle");
@@ -65,7 +65,7 @@ export function FinanceIframeClient() {
         data.element_id === "financing_form" &&
         typeof data.value === "number"
       ) {
-        setIframeHeight(Math.max(960, Math.ceil(data.value) + 260));
+        setIframeHeight(Math.max(720, Math.ceil(data.value) + 60));
       }
     };
 
@@ -74,7 +74,7 @@ export function FinanceIframeClient() {
   }, [router]);
 
   return (
-    <div className="mx-auto max-w-[1120px] px-4 sm:px-6 py-6 sm:py-10">
+    <div className="mx-auto max-w-[1120px] px-4 sm:px-6 py-6 sm:pt-10">
       {/* Top context bar */}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#eaf6fc] border border-[#cdeafa] px-4 sm:px-6 py-3.5">
         <div className="flex flex-wrap items-center gap-3">
@@ -151,7 +151,7 @@ export function FinanceIframeClient() {
       )}
 
       {/* Cardora Finance iFrame Container */}
-      <div className="relative rounded-2xl bg-white border border-slate-200/80 shadow-[0_4px_24px_rgba(15,23,42,0.06)] overflow-hidden">
+      <div className="relative overflow-hidden">
         {!iframeLoaded && (
           <div className="flex flex-col items-center justify-center py-20 text-slate-500">
             <Loader2 className="h-8 w-8 animate-spin text-[#08a95d]" />
@@ -173,7 +173,7 @@ export function FinanceIframeClient() {
           }`}
           style={
             iframeLoaded
-              ? { minHeight: "960px", height: `${iframeHeight}px` }
+              ? { minHeight: "720px", height: `${iframeHeight}px` }
               : undefined
           }
         />
