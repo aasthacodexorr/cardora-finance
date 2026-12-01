@@ -218,7 +218,7 @@ export default function HomePage() {
                   </div>
 
                   <div className="flex items-center gap-1 pr-1">
-                    <span className="text-[15.5px] font-extrabold text-[#0f172a] group-hover:text-[#059b56] transition-colors">
+                    <span className="text-[15px] font-extrabold text-[#0f172a] group-hover:text-[#059b56] transition-colors">
                       {vehicle.label}
                     </span>
                     <ChevronRight className="h-5 w-5 text-[#08a95d] stroke-[2.5] transition-transform duration-200 group-hover:translate-x-0.5" />
