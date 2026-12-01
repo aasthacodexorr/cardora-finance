@@ -69,7 +69,7 @@ export function Header() {
         {/* Desktop CTA */}
         <div className="hidden md:flex items-center">
           <Link
-            href="/finance"
+            href="/finance-lp"
             className="inline-flex items-center justify-center rounded-[7px] bg-[#08a95d] hover:bg-[#059652] px-5 py-2.5 text-[14px] font-bold text-white shadow-sm transition-all active:scale-[0.99]"
           >
             Get Pre-Approved
@@ -103,7 +103,7 @@ export function Header() {
             ))}
             <div className="pt-2">
               <Link
-                href="/finance"
+                href="/finance-lp"
                 onClick={() => setMobileOpen(false)}
                 className="flex w-full items-center justify-center rounded-[8px] bg-[#08a95d] hover:bg-[#059652] px-5 py-3 text-[15px] font-bold text-white"
               >
