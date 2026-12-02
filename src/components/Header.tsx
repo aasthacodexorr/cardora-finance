@@ -33,7 +33,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-sm border-b border-slate-100">
-      <div className="mx-auto flex h-[72px] max-w-[1140px] items-center justify-between px-5 sm:px-8">
+      <div className="mx-auto flex h-[72px] max-w-[1300px] items-center justify-between px-5 sm:px-8">
         <Link
           href="/"
           aria-label="Cardora Home"

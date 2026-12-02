@@ -12,6 +12,15 @@ export const metadata: Metadata = {
   title: "Cardora — The Genius Way to Buy a Car",
   description:
     "Good credit, bad credit or no credit. Get pre-approved in minutes and see your options with no impact to your credit score.",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", type: "image/x-icon" },
+      { url: "/icon.png", type: "image/png", sizes: "180x180" },
+    ],
+    apple: [
+      { url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" },
+    ],
+  },
 };
 
 export default function RootLayout({

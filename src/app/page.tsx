@@ -76,7 +76,7 @@ export default function HomePage() {
       <main className="flex-1">
         {/* HERO SECTION */}
         <section className="relative overflow-hidden bg-gradient-to-b from-[#e4f4fc] via-[#cdeafa] to-[#bee2f5] pt-11 sm:pt-14 pb-2 sm:pb-4">
-          <div className="mx-auto max-w-[1040px] px-5 text-center relative z-10">
+          <div className="mx-auto max-w-[1360px] px-5 text-center relative z-10">
             {/* Eyebrow with green hand-drawn underline */}
             <p className="text-[13px] sm:text-[14px] font-extrabold uppercase tracking-[0.04em] text-[#059b56]">
               THE GENIUS WAY TO{" "}
@@ -146,7 +146,7 @@ export default function HomePage() {
         {/* HOW IT WORKS SECTION */}
         <section
           id="how-it-works"
-          className="scroll-mt-[72px] bg-white py-14 sm:py-16"
+          className="scroll-mt-[72px] bg-white py-14 sm:py-10"
         >
           <div className="mx-auto max-w-[920px] px-5">
             <h2 className="text-center text-[28px] sm:text-[34px] font-extrabold tracking-[-0.02em] text-[#0f172a]">
@@ -188,14 +188,14 @@ export default function HomePage() {
         {/* VEHICLE TYPE SELECTOR SECTION */}
         <section
           id="vehicle-types"
-          className="scroll-mt-[72px] bg-[#eaf6fc] py-14 sm:py-16"
+          className="scroll-mt-[72px] bg-[#eaf6fc] py-14 sm:py-6"
         >
           <div className="mx-auto max-w-[940px] px-5">
             <h2 className="text-center text-[26px] sm:text-[33px] font-extrabold tracking-[-0.02em] text-[#0f172a]">
               What type of vehicle are you looking for?
             </h2>
 
-            <div className="mt-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            <div className="mt-9 mb-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
               {VEHICLE_TYPES.map((vehicle) => (
                 <Link
                   key={vehicle.label}
@@ -219,10 +219,10 @@ export default function HomePage() {
                   </div>
 
                   <div className="flex items-center gap-1 pr-1">
-                    <span className="text-[15.5px] font-extrabold text-[#0f172a] group-hover:text-[#059b56] transition-colors">
+                    <span className="text-[15px] font-extrabold text-[#0f172a] group-hover:text-[#059b56] transition-colors">
                       {vehicle.label}
                     </span>
-                    <ChevronRight className="h-4 w-4 text-[#08a95d] stroke-[2.5] transition-transform duration-200 group-hover:translate-x-0.5" />
+                    <ChevronRight className="h-5 w-5 text-[#08a95d] stroke-[2.5] transition-transform duration-200 group-hover:translate-x-0.5" />
                   </div>
                 </Link>
               ))}
@@ -233,9 +233,9 @@ export default function HomePage() {
         {/* CUSTOMER STORIES & GOOGLE REVIEWS SECTION */}
         <section
           id="customer-stories"
-          className="scroll-mt-[72px] bg-white pt-14 sm:pt-16 pb-16"
+          className="scroll-mt-[72px] bg-white pt-14 sm:pt-5 pb-10"
         >
-          <div className="mx-auto max-w-[1040px] px-5">
+          <div className="mx-auto max-w-[1260px] px-5">
             <h2 className="text-center text-[28px] sm:text-[34px] font-extrabold tracking-[-0.02em] text-[#0f172a]">
               Real people. Real stories.
             </h2>
@@ -244,36 +244,6 @@ export default function HomePage() {
               confidence.
             </p>
 
-            {/* 3 Story Photo Cards */}
-            <div className="mt-9 grid grid-cols-1 md:grid-cols-3 gap-7">
-              {CUSTOMER_STORIES.map((story) => (
-                <article key={story.id} className="flex flex-col">
-                  <div className="overflow-hidden rounded-[11px] border border-slate-100 shadow-sm aspect-[16/10.5]">
-                    <Image
-                      src={story.image}
-                      alt={story.imageAlt}
-                      width={800}
-                      height={525}
-                      className="h-full w-full object-cover object-[center_18%] transition-transform duration-300 hover:scale-[1.03]"
-                    />
-                  </div>
-                  <div className="pt-4">
-                    <p className="text-[14px] font-semibold leading-[1.55] text-[#1e293b]">
-                      <span
-                        className="mr-1.5 inline-block text-[20px] font-extrabold leading-none text-[#08a95d] align-middle"
-                        aria-hidden="true"
-                      >
-                        “
-                      </span>
-                      &ldquo;{story.quote}&rdquo;
-                    </p>
-                    <p className="mt-2 text-[14px] font-extrabold text-[#0f172a]">
-                      — {story.author}
-                    </p>
-                  </div>
-                </article>
-              ))}
-            </div>
 
             {/* Google Reviews Bar + Cardora Live Google Reviews Carousel */}
             <CustomerReviewsCarousel />
