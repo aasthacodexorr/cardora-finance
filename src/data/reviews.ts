@@ -18,7 +18,7 @@ export const CARDORA_GOOGLE_REVIEWS_URL =
   "https://www.google.com/search?q=cardora&oq=cardora&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIGCAEQRRg8MgYIAhBFGDwyDwgDEC4YChivARjHARiABDILCAQQABgKGAsYgAQyCwgFEAAYChgLGIAEMgsIBhAAGAoYCxiABDIGCAcQRRg80gEIMjgxMGowajeoAgiwAgHxBRTGNHBoyF19&sourceid=chrome&ie=UTF-8&zx=1764666449357&no_sw_cr=1#lrd=0x882b3f8957c9a033:0x9a07057d8dafccb0,1,,,,";
 
 export const CARDORA_FINANCE_IFRAME_URL =
-  "https://cardora.zopsoftware.com/api/templates/render/27";
+  "https://cardora.zopsoftware.com/api/templates/render/28";
 
 // Customer stories displayed on the homepage
 export const CUSTOMER_STORIES: CustomerStory[] = [
