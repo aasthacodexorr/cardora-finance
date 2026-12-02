@@ -8,11 +8,14 @@ import {
   CircleCheck,
   Laptop,
   ShieldCheck,
+  Star,
 } from "lucide-react";
 import { Header } from "@/components/Header";
 import { CardoraLogo } from "@/components/CardoraLogo";
-import { CustomerReviewsCarousel } from "@/components/CustomerReviewsCarousel";
-import { CUSTOMER_STORIES } from "@/data/reviews";
+import {
+  CARDORA_GOOGLE_REVIEWS_URL,
+  CUSTOMER_STORIES,
+} from "@/data/reviews";
 
 const HOW_IT_WORKS_STEPS = [
   {
@@ -212,8 +215,8 @@ export default function HomePage() {
                         className="h-[50px] w-auto object-contain transition-transform duration-200 group-hover:scale-105"
                       />
                     ) : (
-                      <div className="flex h-[46px] w-[46px] items-center justify-center rounded-xl bg-[#dff7ec]">
-                        <CarFront className="h-7 w-7 text-[#08a95d] stroke-[2]" />
+                      <div className="flex">
+                        <CarFront className="h-14 w-14 text-[#08a95d] stroke-[2]" />
                       </div>
                     )}
                   </div>
@@ -243,10 +246,79 @@ export default function HomePage() {
               Hear from our customers who got approved and drove away with
               confidence.
             </p>
-
-
-            {/* Google Reviews Bar + Cardora Live Google Reviews Carousel */}
-            <CustomerReviewsCarousel />
+            {/* 3 Story Photo Cards */}
+            <div className="mt-9 grid grid-cols-1 md:grid-cols-3 gap-7 px-5">
+              {CUSTOMER_STORIES.map((story) => (
+                <article key={story.id} className="flex flex-col">
+                  <div className="overflow-hidden rounded-[11px] border border-slate-100 shadow-sm aspect-[16/10.5]">
+                    <Image
+                      src={story.image}
+                      alt={story.imageAlt}
+                      width={800}
+                      height={525}
+                      className="h-full w-full object-cover object-[center_18%] transition-transform duration-300 hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="pt-4">
+                    <p className="text-[14px] font-semibold leading-[1.55] text-[#1e293b]">
+                      <span
+                        className="mr-1.5 inline-block text-[20px] font-extrabold leading-none text-[#08a95d] align-middle"
+                        aria-hidden="true"
+                      >
+                        “
+                      </span>
+                      &ldquo;{story.quote}&rdquo;
+                    </p>
+                    <p className="mt-2 text-[14px] font-extrabold text-[#0f172a]">
+                      — {story.author}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <div id="reviews" className="mt-8">
+              <a
+                href={CARDORA_GOOGLE_REVIEWS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Cardora on Google: 4.8 out of 5 stars from more than 1,200 reviews"
+                className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[#0f172a] transition-opacity hover:opacity-80"
+              >
+                <Image
+                  src="/images/google-logo.png"
+                  alt="Google"
+                  width={256}
+                  height={87}
+                  className="h-8 w-auto"
+                />
+                <span
+                  className="flex items-center gap-0.5"
+                  aria-label="5 out of 5 stars"
+                >
+                  {Array.from({ length: 5 }, (_, index) => (
+                    <Star
+                      key={index}
+                      aria-hidden="true"
+                      className="h-5 w-5 fill-[#fbbc04] text-[#fbbc04]"
+                    />
+                  ))}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="hidden h-6 w-px bg-slate-300 sm:block"
+                />
+                <span className="text-[16px] font-bold sm:text-[17px]">
+                  1,200+ Reviews
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="hidden h-6 w-px bg-slate-300 sm:block"
+                />
+                <span className="text-[16px] font-bold sm:text-[17px]">
+                  4.8 Average Rating
+                </span>
+              </a>
+            </div>
           </div>
         </section>
       </main>

@@ -15,36 +15,36 @@ export interface GoogleReview {
 }
 
 export const CARDORA_GOOGLE_REVIEWS_URL =
-  "https://www.google.com/search?q=cardora#lrd=0x882b3f8957c9a033:0x9a07057d8dafccb0,1,,,,";
+  "https://www.google.com/search?q=cardora&oq=cardora&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIGCAEQRRg8MgYIAhBFGDwyDwgDEC4YChivARjHARiABDILCAQQABgKGAsYgAQyCwgFEAAYChgLGIAEMgsIBhAAGAoYCxiABDIGCAcQRRg80gEIMjgxMGowajeoAgiwAgHxBRTGNHBoyF19&sourceid=chrome&ie=UTF-8&zx=1764666449357&no_sw_cr=1#lrd=0x882b3f8957c9a033:0x9a07057d8dafccb0,1,,,,";
 
 export const CARDORA_FINANCE_IFRAME_URL =
   "https://cardora.zopsoftware.com/api/templates/render/27";
 
-// Real customer reviews sourced directly from cardora.ca
+// Customer stories displayed on the homepage
 export const CUSTOMER_STORIES: CustomerStory[] = [
   {
     id: "story-sedan",
-    image: "/images/story-1.jpg",
+    image: "/images/story-sebastian.jpg",
     imageAlt: "Happy Cardora customer holding car keys beside his blue sedan",
     quote:
-      "The staff was professional, honest, and very helpful throughout the entire process. They made buying a vehicle smooth and stress free!",
-    author: "Sebastian P.",
+      "The process was simple and stress-free. I got approved the same day and I'm back on the road!",
+    author: "Michael R.",
   },
   {
     id: "story-suv",
-    image: "/images/story-2.jpg",
+    image: "/images/story-nicola.jpg",
     imageAlt: "Smiling Cardora customer with her white SUV topped with a green bow",
     quote:
-      "I recently purchased my Toyota RAV4 from Cardora. Derik was informative, patient and so helpful. He made the experience much easier!",
-    author: "Nicola H.",
+      "I never thought getting a car could be this easy. Cardora made it happen for me!",
+    author: "Andrea M.",
   },
   {
     id: "story-truck",
-    image: "/images/story-3.jpg",
+    image: "/images/story-avinash.jpg",
     imageAlt: "Tradesman leaning proudly beside his pickup truck from Cardora",
     quote:
-      "I was in the market for a truck and purchased my GMC Sierra 1500 from Cardora. They made sure everything went smoothly!",
-    author: "Avinash R.",
+      "As a trades worker, I needed a reliable truck fast. Cardora got me approved and into the perfect truck for work.",
+    author: "Dave P.",
   },
 ];
 
