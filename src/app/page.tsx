@@ -10,6 +10,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { Header } from "@/components/Header";
+import { CardoraLogo } from "@/components/CardoraLogo";
 import { CustomerReviewsCarousel } from "@/components/CustomerReviewsCarousel";
 import { CUSTOMER_STORIES } from "@/data/reviews";
 
@@ -69,7 +70,7 @@ const VEHICLE_TYPES = [
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <div className="desktop-scale min-h-screen flex flex-col bg-white">
       <Header />
 
       <main className="flex-1">
@@ -243,36 +244,6 @@ export default function HomePage() {
               confidence.
             </p>
 
-            {/* 3 Story Photo Cards */}
-            <div className="mt-9 grid grid-cols-1 md:grid-cols-3 gap-7">
-              {CUSTOMER_STORIES.map((story) => (
-                <article key={story.id} className="flex flex-col">
-                  <div className="overflow-hidden rounded-[11px] border border-slate-100 shadow-sm aspect-[16/10.5]">
-                    <Image
-                      src={story.image}
-                      alt={story.imageAlt}
-                      width={800}
-                      height={525}
-                      className="h-full w-full object-cover object-[center_18%] transition-transform duration-300 hover:scale-[1.03]"
-                    />
-                  </div>
-                  <div className="pt-4">
-                    <p className="text-[14px] font-semibold leading-[1.55] text-[#1e293b]">
-                      <span
-                        className="mr-1.5 inline-block text-[20px] font-extrabold leading-none text-[#08a95d] align-middle"
-                        aria-hidden="true"
-                      >
-                        “
-                      </span>
-                      &ldquo;{story.quote}&rdquo;
-                    </p>
-                    <p className="mt-2 text-[14px] font-extrabold text-[#0f172a]">
-                      — {story.author}
-                    </p>
-                  </div>
-                </article>
-              ))}
-            </div>
 
             {/* Google Reviews Bar + Cardora Live Google Reviews Carousel */}
             <CustomerReviewsCarousel />
@@ -280,38 +251,73 @@ export default function HomePage() {
         </section>
       </main>
 
-      {/* Clean Footer */}
-      <footer className="border-t border-slate-100 bg-[#f8fafc] py-8">
-        <div className="mx-auto flex max-w-[1250px] flex-col sm:flex-row items-center justify-between gap-4 px-5 text-[13px] text-slate-500">
-          <p className="font-medium">
-            © 2026 Cardora. All rights reserved. Brampton,
-            Ontario.
-          </p>
-          <div className="flex items-center gap-6 font-semibold">
-            <Link
-              href="/#how-it-works"
-              className="hover:text-[#00af66] transition-colors"
-            >
-              How It Works
-            </Link>
-            <Link
-              href="/#customer-stories"
-              className="hover:text-[#00af66] transition-colors"
-            >
-              Customer Stories
-            </Link>
-            <Link
-              href="/#reviews"
-              className="hover:text-[#00af66] transition-colors"
-            >
-              Reviews
-            </Link>
-            <Link
-              href="/finance-lp"
-              className="text-[#08a95d] hover:text-[#059652] transition-colors"
-            >
-              Get Pre-Approved
-            </Link>
+      {/* Footer */}
+      <footer className="border-t border-slate-200/70 bg-[#f8fafc]">
+        <div className="mx-auto max-w-[1040px] px-5 sm:px-8">
+          <div className="grid gap-10 py-12 text-center sm:py-14 md:grid-cols-[1.4fr_1fr_1.2fr] md:gap-12 md:text-left">
+            {/* Brand */}
+            <div className="flex flex-col items-center md:items-start">
+              <Link href="/" aria-label="Cardora Home">
+                <CardoraLogo />
+              </Link>
+              <p className="mt-4 max-w-[320px] text-[14px] leading-[1.65] text-slate-600">
+                The genius way to buy a car. Good credit, bad credit or no
+                credit, we help you get pre-approved in minutes.
+              </p>
+            </div>
+
+            {/* Explore */}
+            <nav aria-label="Footer navigation">
+              <h3 className="text-[12.5px] font-extrabold uppercase tracking-[0.08em] text-[#0f172a]">
+                Explore
+              </h3>
+              <ul className="mt-3 flex flex-wrap justify-center gap-x-6 gap-y-0.5 md:mt-4 md:flex-col md:items-start md:gap-1">
+                {[
+                  { label: "How It Works", href: "/#how-it-works" },
+                  { label: "Customer Stories", href: "/#customer-stories" },
+                  { label: "Reviews", href: "/#reviews" },
+                ].map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="inline-block py-1.5 text-[14.5px] font-semibold text-slate-600 transition-colors hover:text-[#08a95d]"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            {/* Get started */}
+            <div className="flex flex-col items-center md:items-start">
+              <h3 className="text-[12.5px] font-extrabold uppercase tracking-[0.08em] text-[#0f172a]">
+                Ready to drive?
+              </h3>
+              <p className="mt-4 text-[14px] leading-[1.6] text-slate-600">
+                See your options today. It only takes a few minutes.
+              </p>
+              <Link
+                href="/finance-lp"
+                className="mt-5 inline-flex w-full max-w-[320px] items-center justify-center gap-2 rounded-[8px] bg-[#08a95d] px-6 py-3 text-[15px] font-bold text-white shadow-sm transition-all hover:bg-[#059652] active:scale-[0.99] md:w-auto"
+              >
+                Get Pre-Approved
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <p className="mt-3 flex items-center gap-1.5 text-[13px] font-semibold text-slate-500">
+                <ShieldCheck
+                  className="h-4 w-4 text-[#08a95d]"
+                  aria-hidden="true"
+                />
+                No impact to your credit score.
+              </p>
+            </div>
+          </div>
+
+          {/* Bottom bar */}
+          <div className="flex flex-col items-center gap-2 border-t border-slate-200/80 py-6 text-center text-[13px] text-slate-500 sm:flex-row sm:justify-between sm:text-left">
+            <p className="font-medium">© 2026 Cardora. All rights reserved.</p>
+            <p className="font-medium">Brampton, Ontario</p>
           </div>
         </div>
       </footer>
