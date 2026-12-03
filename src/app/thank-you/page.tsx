@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { CheckCircle2 } from "lucide-react";
 import { Header } from "@/components/Header";
+import { MetaPixel } from "@/components/MetaPixel";
 
 export const metadata: Metadata = {
   title: "Thank You | Cardora",
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
 export default function ThankYouPage() {
   return (
     <div className="min-h-screen flex flex-col bg-white">
+      <MetaPixel />
       <Header />
 
       <main className="flex-1 flex flex-col">

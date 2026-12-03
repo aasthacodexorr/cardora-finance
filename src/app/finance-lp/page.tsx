@@ -2,6 +2,7 @@ import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { FinanceIframeClient } from "@/components/FinanceIframeClient";
+import { MetaPixel } from "@/components/MetaPixel";
 
 export const metadata: Metadata = {
   title: "Auto Financing & Pre-Approval | Cardora",
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 export default function FinancePage() {
   return (
     <div className="min-h-screen flex flex-col bg-[#f8fafc]">
+      <MetaPixel />
       <Header />
       <main className="flex-1">
         <Suspense
