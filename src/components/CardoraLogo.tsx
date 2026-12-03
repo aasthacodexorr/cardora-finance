@@ -5,10 +5,10 @@ export function CardoraLogo({ className = "" }: { className?: string }) {
     <Image
       src="/images/cardora-logo.png"
       alt="Cardora - A Robinson Motor Company"
-      width={600}
-      height={250}
+      width={2048}
+      height={683}
       priority
-      className={`h-[56px] w-auto select-none object-contain ${className}`}
+      className={`h-[56px] w-auto  scale-160 select-none object-contain ${className}`}
     />
   );
 }
