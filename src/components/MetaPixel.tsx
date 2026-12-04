@@ -3,7 +3,7 @@
 
 import Script from "next/script";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 
 const LANDING_PIXEL_ID = "1616105616938806";
 const FUNNEL_PIXEL_ID = "832054423027972";
@@ -18,7 +18,7 @@ const initializedPixels = new Set<string>();
 
 declare global {
   interface Window {
-    fbq?: (...args: any[]) => void;
+    fbq?: (...args: unknown[]) => void;
   }
 }
 
@@ -33,10 +33,16 @@ export function MetaPixel() {
   const normalizedPath = normalizePathname(pathname);
   const pixelId = PIXEL_BY_PATH[normalizedPath];
 
-  const lastTrackedPath = useRef<string | null>(null);
+  const lastTrackedPath = useRef<string | null>(normalizedPath);
+  const hasBootstrapped = useRef(false);
 
-  const initializeAndTrack = () => {
-    if (!pixelId || !window.fbq) return;
+  const initializeAndTrack = useCallback(() => {
+    if (!pixelId) {
+      lastTrackedPath.current = null;
+      return;
+    }
+
+    if (!window.fbq || !hasBootstrapped.current) return;
 
     if (!initializedPixels.has(pixelId)) {
       window.fbq("init", pixelId);
@@ -48,44 +54,44 @@ export function MetaPixel() {
     lastTrackedPath.current = normalizedPath;
 
     window.fbq("trackSingle", pixelId, "PageView");
-  };
+  }, [normalizedPath, pixelId]);
+
+  const handleBootstrapReady = useCallback(() => {
+    if (hasBootstrapped.current) return;
+
+    hasBootstrapped.current = true;
+    initializedPixels.add(pixelId);
+    lastTrackedPath.current = normalizedPath;
+  }, [normalizedPath, pixelId]);
 
   useEffect(() => {
     initializeAndTrack();
-  }, [normalizedPath, pixelId]);
+  }, [initializeAndTrack]);
 
   if (!pixelId) return null;
 
-  return (
-  <>
-    <Script
-      id="meta-pixel-bootstrap"
-      strategy="afterInteractive"
-      onReady={initializeAndTrack}
-    >
-      {`
-        !function(f,b,e,v,n,t,s)
-        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-        n.queue=[];t=b.createElement(e);t.async=!0;
-        t.src=v;s=b.getElementsByTagName(e)[0];
-        s.parentNode.insertBefore(t,s)}
-        (window,document,'script',
-        'https://connect.facebook.net/en_US/fbevents.js');
-      `}
-    </Script>
+  const bootstrapScript = `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${pixelId}');fbq('track','PageView');`;
 
-    <noscript>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        height="1"
-        width="1"
-        style={{ display: "none" }}
-        src={`https://www.facebook.com/tr?id=${pixelId}&ev=PageView&noscript=1`}
-        alt=""
-      />
-    </noscript>
-  </>
-);
+  return (
+    <>
+      <Script
+        id="meta-pixel-bootstrap"
+        strategy="afterInteractive"
+        onReady={handleBootstrapReady}
+      >
+        {bootstrapScript}
+      </Script>
+
+      <noscript>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          height="1"
+          width="1"
+          style={{ display: "none" }}
+          src={`https://www.facebook.com/tr?id=${pixelId}&ev=PageView&noscript=1`}
+          alt=""
+        />
+      </noscript>
+    </>
+  );
 }
