@@ -2,10 +2,9 @@
 
 import Script from "next/script";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 
-const PIXEL_ID = "832054423027972";
-const PIXEL_PATHS = new Set(["/finance-lp", "/thank-you"]);
-let pixelInitialized = false;
+const PIXEL_ID = "1616105616938806";
 
 declare global {
   interface Window {
@@ -15,38 +14,22 @@ declare global {
 
 export function MetaPixel() {
   const pathname = usePathname();
+  const previousPathname = useRef(pathname);
 
-  if (!PIXEL_PATHS.has(pathname)) {
-    return null;
-  }
+  useEffect(() => {
+    if (previousPathname.current === pathname) {
+      return;
+    }
+
+    previousPathname.current = pathname;
+    window.fbq?.("track", "PageView");
+  }, [pathname]);
 
   return (
     <>
       <Script id="meta-pixel-bootstrap" strategy="afterInteractive">
-        {`!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[]}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');`}
+        {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${PIXEL_ID}');fbq('track','PageView');`}
       </Script>
-      <Script
-        id="meta-pixel"
-        src="https://connect.facebook.net/en_US/fbevents.js"
-        strategy="afterInteractive"
-        onReady={() => {
-          if (!PIXEL_PATHS.has(window.location.pathname) || !window.fbq) {
-            return;
-          }
-
-          if (!pixelInitialized) {
-            window.fbq("init", PIXEL_ID);
-            pixelInitialized = true;
-          }
-
-          window.fbq("track", "PageView");
-        }}
-      />
       <noscript>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
