@@ -1,7 +1,6 @@
 
 "use client";
 
-import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef } from "react";
 
@@ -43,7 +42,14 @@ export function MetaPixel() {
       return;
     }
 
-    if (!window.fbq || !hasBootstrapped.current) return;
+    if (!window.fbq) return;
+
+    if (!hasBootstrapped.current) {
+      hasBootstrapped.current = true;
+      initializedPixels.add(pixelId);
+      lastTrackedPath.current = normalizedPath;
+      return;
+    }
 
     if (!initializedPixels.has(pixelId)) {
       window.fbq("init", pixelId);
@@ -61,33 +67,27 @@ export function MetaPixel() {
     }
   }, [normalizedPath, pixelId]);
 
-  const handleBootstrapReady = useCallback(() => {
-    if (hasBootstrapped.current) return;
-
-    hasBootstrapped.current = true;
-    initializedPixels.add(pixelId);
-    lastTrackedPath.current = normalizedPath;
-  }, [normalizedPath, pixelId]);
-
   useEffect(() => {
     initializeAndTrack();
   }, [initializeAndTrack]);
 
   if (!pixelId) return null;
 
-  const leadBootstrapCall =
-    normalizedPath === THANK_YOU_PATH ? "fbq('track','Lead');" : "";
-  const bootstrapScript = `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${pixelId}');fbq('track','PageView');${leadBootstrapCall}`;
+  const bootstrapScript = `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${pixelId}');fbq('track','PageView');`;
 
   return (
     <>
-      <Script
+      <script
         id="meta-pixel-bootstrap"
-        strategy="afterInteractive"
-        onReady={handleBootstrapReady}
-      >
-        {bootstrapScript}
-      </Script>
+        dangerouslySetInnerHTML={{ __html: bootstrapScript }}
+      />
+
+      {normalizedPath === THANK_YOU_PATH && (
+        <script
+          id="meta-pixel-lead"
+          dangerouslySetInnerHTML={{ __html: "\nfbq('track', 'Lead');\n" }}
+        />
+      )}
 
       <noscript>
         {/* eslint-disable-next-line @next/next/no-img-element */}
