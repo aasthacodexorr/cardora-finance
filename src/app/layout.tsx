@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
-import { MetaPixel } from "@/components/MetaPixel";
+import { TrackingScripts } from "@/components/TrackingScripts";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -36,7 +36,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-white text-[#111827] selection:bg-[#00af66]/15 selection:text-[#0d2238]">
         {children}
-        <MetaPixel />
+        <TrackingScripts />
       </body>
     </html>
   );
